@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const camisetaController = require('../controladores/camisetaControlador');
+const { verificarToken } = require('../seguridad/auth');
+router.get('',camisetaController.obtenerCamisetas);
+router.get('/:id',verificarToken, camisetaController.obtenerCamisetaxid);
+router.post('/',verificarToken, camisetaController.crearCamiseta);
+router.put('/:id',verificarToken, camisetaController.actualizarCamiseta);
+router.put('/vota/:id',verificarToken, camisetaController.votarCamiseta);
+router.delete('/:id',verificarToken, camisetaController.eliminarCamiseta);
+module.exports = router;
